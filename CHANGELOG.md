@@ -26,6 +26,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Fixed
 
+- **`select` treated a negative condition as false** -- It tested `cond > 0`, but `dsl.md` documents `cond != 0`, and gen~ `switch` takes `a` for negative conditions (Max 9 recording, `tests/graph/test_max_measured.py`). All four implementations now test `!= 0`.
+
+- **Oscillators left [0, 1) at negative frequencies** -- The phase step wrapped only above 1, so a `phasor` at -12000 Hz output 0, -0.25, -0.5, ... instead of the documented 0..1 ramp. It now adds 1 below 0, as Max's `phasor~` does: 0, 0.75, 0.5, 0.25. This applies to `phasor`, `sinosc`, `triosc`, `sawosc` and `pulseosc`; `train` is unchanged. `coverage.md` now notes that gen `phasor` leads `Phasor` by one sample.
+
 - **Control rate followed the host block size** -- The control-block counter restarted at every `perform()` call. With `control=64` and 48-sample host blocks, control nodes ran every 48 samples, and output depended on the host's block size. The counter and the control-rate values that audio-rate nodes read now persist in the state struct, and the simulator keeps them in `SimState`. A control-rate History is written back when its control block ends, which may be in a later call.
 
 - **Graph SuperCollider UGens rendered silence** -- The graph path wrote no `.sc` class file, and its CMakeLists registered the UGen under the lowercase project name (`SC_UGEN_NAME=gigaverb`). sclang needs the class, which is capitalized (`Gigaverb`), so a SynthDef built from it named a unit scsynth did not have. The graph path now writes the class, and the name is capitalized as on the export path. The SC build tests did not catch it: the graph path had no SC validation.

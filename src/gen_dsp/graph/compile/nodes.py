@@ -375,7 +375,7 @@ def _emit_node_compute(
         freq = ref(node.freq)
         w(f"        float {node.id} = _{node.id}_phase;")
         w(f"        _{node.id}_phase += {freq} / sr;")
-        w(f"        if (_{node.id}_phase >= 1.0f) _{node.id}_phase -= 1.0f;")
+        w(f"        if (_{node.id}_phase >= 1.0f) _{node.id}_phase -= 1.0f; else if (_{node.id}_phase < 0.0f) _{node.id}_phase += 1.0f;")
 
     elif isinstance(node, Train):
         nid = node.id
@@ -394,7 +394,7 @@ def _emit_node_compute(
 
     elif isinstance(node, Select):
         w(
-            f"        float {node.id} = {ref(node.cond)} > 0.0f ? {ref(node.a)} : {ref(node.b)};"
+            f"        float {node.id} = {ref(node.cond)} != 0.0f ? {ref(node.a)} : {ref(node.b)};"
         )
 
     elif isinstance(node, Wrap):
@@ -517,21 +517,21 @@ def _emit_node_compute(
         freq = ref(node.freq)
         w(f"        float {nid} = sinf(6.28318530f * _{nid}_phase);")
         w(f"        _{nid}_phase += {freq} / sr;")
-        w(f"        if (_{nid}_phase >= 1.0f) _{nid}_phase -= 1.0f;")
+        w(f"        if (_{nid}_phase >= 1.0f) _{nid}_phase -= 1.0f; else if (_{nid}_phase < 0.0f) _{nid}_phase += 1.0f;")
 
     elif isinstance(node, TriOsc):
         nid = node.id
         freq = ref(node.freq)
         w(f"        float {nid} = 4.0f * fabsf(_{nid}_phase - 0.5f) - 1.0f;")
         w(f"        _{nid}_phase += {freq} / sr;")
-        w(f"        if (_{nid}_phase >= 1.0f) _{nid}_phase -= 1.0f;")
+        w(f"        if (_{nid}_phase >= 1.0f) _{nid}_phase -= 1.0f; else if (_{nid}_phase < 0.0f) _{nid}_phase += 1.0f;")
 
     elif isinstance(node, SawOsc):
         nid = node.id
         freq = ref(node.freq)
         w(f"        float {nid} = 2.0f * _{nid}_phase - 1.0f;")
         w(f"        _{nid}_phase += {freq} / sr;")
-        w(f"        if (_{nid}_phase >= 1.0f) _{nid}_phase -= 1.0f;")
+        w(f"        if (_{nid}_phase >= 1.0f) _{nid}_phase -= 1.0f; else if (_{nid}_phase < 0.0f) _{nid}_phase += 1.0f;")
 
     elif isinstance(node, PulseOsc):
         nid = node.id
@@ -539,7 +539,7 @@ def _emit_node_compute(
         width = ref(node.width)
         w(f"        float {nid} = _{nid}_phase < {width} ? 1.0f : -1.0f;")
         w(f"        _{nid}_phase += {freq} / sr;")
-        w(f"        if (_{nid}_phase >= 1.0f) _{nid}_phase -= 1.0f;")
+        w(f"        if (_{nid}_phase >= 1.0f) _{nid}_phase -= 1.0f; else if (_{nid}_phase < 0.0f) _{nid}_phase += 1.0f;")
 
     elif isinstance(node, SampleHold):
         nid = node.id

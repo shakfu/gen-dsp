@@ -243,7 +243,7 @@ def _try_fold(node: Node, constants: dict[str, float]) -> float | None:
         a = _resolve_ref(node.a, constants)
         b = _resolve_ref(node.b, constants)
         if c is not None and a is not None and b is not None:
-            return a if c > 0.0 else b
+            return a if c != 0.0 else b
         return None
 
     if isinstance(node, Clamp):

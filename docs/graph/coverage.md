@@ -255,7 +255,7 @@ Note: Some gen~ operators have aliases (e.g. `ln`/`log`, `clip`/`clamp`). Each u
 | gen~ Operator | gen_dsp.graph | Notes |
 |--------------|---------------|-------|
 | `noise` | `Noise` | |
-| `phasor` | `Phasor` | |
+| `phasor` | `Phasor` | Outputs, then advances, as `phasor~`; gen `phasor` leads by one sample |
 | `train` | `Train` | Impulse train (`PulseOsc` is the bipolar pulse oscillator) |
 | `triangle` | `TriOsc` | |
 | `rate` | -- | Phase rate-scaling (composable) |

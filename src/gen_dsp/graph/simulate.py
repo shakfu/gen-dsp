@@ -659,6 +659,8 @@ def _compute_node(
         phase += freq / state.sr
         if phase >= 1.0:
             phase -= 1.0
+        elif phase < 0.0:
+            phase += 1.0
         state._state[f"{nid}.phase"] = phase
 
     elif isinstance(node, Train):
@@ -696,7 +698,7 @@ def _compute_node(
 
     elif isinstance(node, Select):
         cond = ref(node.cond)
-        vals[nid] = ref(node.a) if cond > 0.0 else ref(node.b)
+        vals[nid] = ref(node.a) if cond != 0.0 else ref(node.b)
 
     elif isinstance(node, Wrap):
         a, lo, hi = ref(node.a), ref(node.lo), ref(node.hi)
@@ -813,6 +815,8 @@ def _compute_node(
         phase += freq / state.sr
         if phase >= 1.0:
             phase -= 1.0
+        elif phase < 0.0:
+            phase += 1.0
         state._state[f"{nid}.phase"] = phase
 
     elif isinstance(node, TriOsc):
@@ -822,6 +826,8 @@ def _compute_node(
         phase += freq / state.sr
         if phase >= 1.0:
             phase -= 1.0
+        elif phase < 0.0:
+            phase += 1.0
         state._state[f"{nid}.phase"] = phase
 
     elif isinstance(node, SawOsc):
@@ -831,6 +837,8 @@ def _compute_node(
         phase += freq / state.sr
         if phase >= 1.0:
             phase -= 1.0
+        elif phase < 0.0:
+            phase += 1.0
         state._state[f"{nid}.phase"] = phase
 
     elif isinstance(node, PulseOsc):
@@ -841,6 +849,8 @@ def _compute_node(
         phase += freq / state.sr
         if phase >= 1.0:
             phase -= 1.0
+        elif phase < 0.0:
+            phase += 1.0
         state._state[f"{nid}.phase"] = phase
 
     elif isinstance(node, SampleHold):

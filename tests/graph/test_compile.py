@@ -360,7 +360,7 @@ class TestNodeEmission:
             ],
         )
         code = compile_graph(g)
-        assert "float s = cond > 0.0f ? in1[i] : 0.0f;" in code
+        assert "float s = cond != 0.0f ? in1[i] : 0.0f;" in code
 
     def test_wrap(self) -> None:
         g = Graph(

@@ -466,7 +466,7 @@ def _emit_node(node: Node, ctx: _Ctx) -> None:
 
     elif isinstance(node, Select):
         cond, a, b = ctx.ref(node.cond), ctx.ref(node.a), ctx.ref(node.b)
-        ctx.emit(f"{nid} = ({cond} > 0 ? {a} : {b});")
+        ctx.emit(f"{nid} = ({cond} != 0 ? {a} : {b});")
 
     elif isinstance(node, Clamp):
         a, lo, hi = ctx.ref(node.a), ctx.ref(node.lo), ctx.ref(node.hi)
@@ -812,9 +812,9 @@ def _emit_node(node: Node, ctx: _Ctx) -> None:
 
 
 def _emit_phase_step(ctx: _Ctx, nid: str, freq: str) -> None:
-    """Advance a phase History by freq/samplerate with a single wrap."""
+    """Advance a phase History by freq/samplerate, with one wrap in each direction."""
     ctx.emit(f"{nid}_p = {nid}_phase + {freq} / samplerate;")
-    ctx.emit(f"{nid}_p = ({nid}_p >= 1 ? {nid}_p - 1 : {nid}_p);")
+    ctx.emit(f"{nid}_p = ({nid}_p >= 1 ? {nid}_p - 1 : ({nid}_p < 0 ? {nid}_p + 1 : {nid}_p));")
     ctx.emit(f"{nid}_phase = {nid}_p;")
 
 

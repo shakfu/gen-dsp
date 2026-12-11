@@ -233,7 +233,7 @@ class TestRangeAndSelect:
             ],
             source="s",
         )
-        assert "s = (cnd > 0 ? a : b);" in transpile_to_genexpr(g)
+        assert "s = (cnd != 0 ? a : b);" in transpile_to_genexpr(g)
 
     def test_compare_native(self) -> None:
         g = _wrap(
