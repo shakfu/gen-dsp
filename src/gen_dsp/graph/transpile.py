@@ -814,7 +814,9 @@ def _emit_node(node: Node, ctx: _Ctx) -> None:
 def _emit_phase_step(ctx: _Ctx, nid: str, freq: str) -> None:
     """Advance a phase History by freq/samplerate, with one wrap in each direction."""
     ctx.emit(f"{nid}_p = {nid}_phase + {freq} / samplerate;")
-    ctx.emit(f"{nid}_p = ({nid}_p >= 1 ? {nid}_p - 1 : ({nid}_p < 0 ? {nid}_p + 1 : {nid}_p));")
+    ctx.emit(
+        f"{nid}_p = ({nid}_p >= 1 ? {nid}_p - 1 : ({nid}_p < 0 ? {nid}_p + 1 : {nid}_p));"
+    )
     ctx.emit(f"{nid}_phase = {nid}_p;")
 
 

@@ -63,7 +63,9 @@ def test_select_takes_a_where_cond_is_nonzero() -> None:
 
 
 def test_select_genexpr_takes_a_where_cond_is_nonzero() -> None:
-    ev = eval_genexpr(transpile_to_genexpr(_select_graph()), {"in1": RAMP}, SR, len(RAMP))
+    ev = eval_genexpr(
+        transpile_to_genexpr(_select_graph()), {"in1": RAMP}, SR, len(RAMP)
+    )
     np.testing.assert_array_equal(ev["out1"], SWITCH_MAX)
 
 
@@ -92,9 +94,13 @@ def test_phasor_negative_frequency_wraps() -> None:
 
 
 def test_phasor_genexpr_negative_frequency_wraps() -> None:
-    ev = eval_genexpr(transpile_to_genexpr(_phasor_graph()), None, SR, len(PHASOR_NEG_MAX))
+    ev = eval_genexpr(
+        transpile_to_genexpr(_phasor_graph()), None, SR, len(PHASOR_NEG_MAX)
+    )
     np.testing.assert_allclose(ev["out1"], PHASOR_NEG_MAX, atol=1e-6)
 
 
 def test_phasor_cpp_wraps_negative_phase() -> None:
-    assert "else if (_o_phase < 0.0f) _o_phase += 1.0f;" in str(compile_graph(_phasor_graph()))
+    assert "else if (_o_phase < 0.0f) _o_phase += 1.0f;" in str(
+        compile_graph(_phasor_graph())
+    )
